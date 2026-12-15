@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Joseph Malkoun, Do these cousins of permanents satisfy the following inequality?, MathOverflow 456248, revision 8, October 14, 2023. Adapted under CC BY-SA 4.0.",
+      "id": "source-item",
+      "lean_fragment": "/-- MathOverflow 456248, revision 8, Additional questions item 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G K : Subgroup (Equiv.Perm (Fin n))),\n    (G = ⊥ ∨ K = ⊥) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $n$, let $G$ and $K$ be subgroups of the symmetric group $S_n$ on $\\{1,\\ldots,n\\}$. Assume that at least one of $G$ and $K$ is the trivial subgroup.",
+      "id": "subgroup-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (G K : Subgroup (Equiv.Perm (Fin n))),\n    (G = ⊥ ∨ K = ⊥) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^n h_{\\sigma(i),\\tau(i)}.$$",
+      "id": "cross-sum",
+      "lean_fragment": "noncomputable def MalkounSingleTrivialSubgroup.crossSum {n : ℕ}\n    (G K : Subgroup (Equiv.Perm (Fin n))) (H : Matrix (Fin n) (Fin n) ℂ) : ℂ := by\n  classical\n  exact ∑ σ : G, ∑ τ : K, ∏ i, H (σ.val i) (τ.val i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a complex Hermitian positive semidefinite $n\\times n$ matrix $H=(h_{ij})$, define",
+      "id": "matrix-domain-and-rank",
+      "lean_fragment": "      ∃ c : ℝ, 0 < c ∧ ∀ H : Matrix (Fin n) (Fin n) ℂ,\n        H.IsHermitian → H.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist, for each such $n,G,K$, a real constant $c=c(n,G,K)>0$ such that every such $H$ satisfies",
+      "id": "uniform-positive-constant",
+      "lean_fragment": "  ∀ (n : ℕ) (G K : Subgroup (Equiv.Perm (Fin n))),\n    (G = ⊥ ∨ K = ⊥) →\n      ∃ c : ℝ, 0 < c ∧ ∀ H : Matrix (Fin n) (Fin n) ℂ,\n        H.IsHermitian → H.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{Re}(f_{G,K}(H))\\ge c\\prod_{i=1}^n h_{ii}.$$",
+      "id": "real-inequality",
+      "lean_fragment": "        H.IsHermitian → H.PosSemidef →\n          c * (∏ i, (H i i).re) ≤ (MalkounSingleTrivialSubgroup.crossSum G K H).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The other subgroup is arbitrary and may also be trivial. Hermitian symmetry makes the diagonal entries real. When $n=0$, both subgroups are trivial and the empty products are 1.",
+      "id": "boundary-cases",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G K : Subgroup (Equiv.Perm (Fin n))),\n    (G = ⊥ ∨ K = ⊥) →\n      ∃ c : ℝ, 0 < c ∧ ∀ H : Matrix (Fin n) (Fin n) ℂ,\n        H.IsHermitian → H.PosSemidef →\n          c * (∏ i, (H i i).re) ≤ (MalkounSingleTrivialSubgroup.crossSum G K H).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist, for each such $n,G,K$, a real constant $c=c(n,G,K)>0$ such that every such $H$ satisfies\n\n$$\\operatorname{Re}(f_{G,K}(H))\\ge c\\prod_{i=1}^n h_{ii}.$$",
+      "id": "equivalence-and-negation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G K : Subgroup (Equiv.Perm (Fin n))),\n    (G = ⊥ ∨ K = ⊥) →\n      ∃ c : ℝ, 0 < c ∧ ∀ H : Matrix (Fin n) (Fin n) ℂ,\n        H.IsHermitian → H.PosSemidef →\n          c * (∏ i, (H i i).re) ≤ (MalkounSingleTrivialSubgroup.crossSum G K H).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-158ac4a455bf301c68377a2b724cb4b66f706327",
+  "reading": {
+    "en": {
+      "contribution": "The formal target quantifies over all complex Hermitian positive semidefinite matrices of the given size and asks for a single positive real constant for each pair with at least one trivial subgroup.",
+      "credit": "Joseph Malkoun posed the question in MathOverflow 456248, revision 8, October 14, 2023, Additional questions item 1. The opening paragraph supplies the definition and inequality. The statement is adapted under CC BY-SA 4.0. https://mathoverflow.net/revisions/456248/8",
+      "motivation": "Malkoun studies sums built from two permutation subgroups in connection with functions on point configurations. When one subgroup is trivial and the other is the full symmetric group, the sum specializes to the permanent.",
+      "statement": "For every nonnegative integer $n$, let $G$ and $K$ be subgroups of the symmetric group $S_n$ on $\\{1,\\ldots,n\\}$. Assume that at least one of $G$ and $K$ is the trivial subgroup. For a complex Hermitian positive semidefinite $n\\times n$ matrix $H=(h_{ij})$, define\n\n$$f_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^n h_{\\sigma(i),\\tau(i)}.$$\n\nDoes there exist, for each such $n,G,K$, a real constant $c=c(n,G,K)>0$ such that every such $H$ satisfies\n\n$$\\operatorname{Re}(f_{G,K}(H))\\ge c\\prod_{i=1}^n h_{ii}.$$",
+      "title": "Malkoun’s subgroup permanent lower bound when either subgroup is trivial"
+    },
+    "zh": {
+      "contribution": "Lean 目标量化给定尺寸的全部复 Hermitian 半正定矩阵，并要求对每组至少有一个平凡子群的子群对，存在同一个适用于全部这些矩阵的正实常数。",
+      "credit": "Joseph Malkoun 在 2023 年 10 月 14 日的 MathOverflow 第 456248 题第八版中提出此问，见 Additional questions 第 1 项。交叉和的定义与不等式见首段。题面依 CC BY-SA 4.0 改编。 https://mathoverflow.net/revisions/456248/8",
+      "motivation": "Malkoun 从点配置空间上的函数出发，考察两个置换子群给出的交叉和。当一个子群平凡、另一个为全对称群时，交叉和化为永久式。",
+      "statement": "对每个非负整数 $n$，设 $G,K$ 是 $\\{1,\\ldots,n\\}$ 上对称群 $S_n$ 的子群，并且其中至少一个为平凡子群。对任意 $n\\times n$ 复 Hermitian 半正定矩阵 $H=(h_{ij})$，定义\n\n$$f_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^n h_{\\sigma(i),\\tau(i)}.$$\n\n对每组这样的 $n,G,K$，是否存在只依赖于 $n,G,K$ 的正实常数 $c=c(n,G,K)$，使得所有这样的 $H$ 都满足下式？\n\n$$\\operatorname{Re}(f_{G,K}(H))\\ge c\\prod_{i=1}^n h_{ii}.$$",
+      "title": "任一子群平凡时 Malkoun 永久式的统一正下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-070531-2DDE-MalkounTrivialSubgroupUniformLowerBound",
+  "review_scope": {
+    "boundary_cases": "n=0 时仅有恒等置换、每个和各一项、两边空积均为 1，实际为 c ≤ 1。任意 n 上两子群皆平凡时取 c=1。若 n>0 有 hᵢᵢ=0，则 PSD Gram 分解 H=V*V 使第 i 个列向量为零，故相应行列均零。每个置换积必经该零行和零列，左右两边均为零。这也是原文正对角讨论可延拓到全部半正定矩阵的边界。",
+    "correspondence": {
+      "conclusion": "固定 n,G,K 并满足平凡子群条件后，存在一个 c ∈ ℝ、c > 0，使得每个合格 H 都满足 Re(f_{G,K}(H)) ≥ c∏ᵢ hᵢᵢ。Hermitian 性使对角项为实数，因此 Lean 中 ∏ᵢ (H i i).re 等于原式的实对角乘积。",
+      "correspondence": "从原文到 Lean，给定 Lean 的 n,G,K，用指标双射把子群搬到原文一基集合，取得该对的 c。对任意 Lean 的合格 H 搬运矩阵，再由逐项和积相等及 Hermitian 实对角得到 Lean 不等式。从 Lean 到原文，用逆双射搬入原文的子群与矩阵，应用固定子群对得到的同一个 c，再把不等式逐项搬回。补入 n=0 时 c=1，故即便原文从 n=1 起读也等价。",
+      "definitions": "用 i ↦ i+1 将 Fin n 与 {1,…,n} 一一对应，并用该双射共轭置换、搬运子群和矩阵。子群类型 G 与 K 各枚举其全部成员，嵌套和按 G×K 枚举每对一次。两处 σ(i), τ(i) 是同一个乘积指标 i 的像，交叉和不含权重或归一化。",
+      "hypotheses": "n 为非负整数，G 与 K 是同一对称群的子群，G = ⊥ ∨ K = ⊥ 包含两者皆平凡。H 为复 Hermitian 半正定矩阵，允许从零秩到满秩。原文此前提到的对称群直积和秩二属于另一项兴趣范围。第 2 项另行询问正对角锥上的严格正性。",
+      "reviewer": "site-review-0wDGjVQcHHLQ4vMypW2zJwrLGfeeM1xVvLe3KSCmkHw",
+      "scope": "审核对应第 1 项的数学真假。该项同时询问已知结果与文献情况。冻结来源保留这项提问及其归属。站点冻结回包 L4H-20261211-194149-0AEF-MalkounPermutationSubgroupCrossSumLowerBound 的目标省去平凡子群前提，记录的否证使用两个非平凡七阶循环子群，故该回包的 prior-solution 针对公开主问题。",
+      "source_statement": "Joseph Malkoun，MathOverflow 456248，第 8 版（2023-10-14，修订 GUID 382F6B28-9E4F-456B-9254-E0A041A674B5），Additional questions 第 1 项原句为 “Are the inequalities true, known to be true/false or conjectured to be true if one of the two groups is trivial?” 其中 “the inequalities” 回指首段的交叉和及正实常数下界。 https://mathoverflow.net/revisions/456248/8"
+    },
+    "dependencies": "冻结 Target.lean 导入 Mathlib，使用有限和积、子群、置换、复数、矩阵 Hermitian 与 PSD 定义。wishpool_target_prop 的陈述引用本文的 crossSum。对应论证用指标重标与 Hermitian 实对角，零对角边界用有限维 PSD 的 Gram 分解。",
+    "domains": "Equiv.Perm (Fin n) 是 n 个指标的置换群，Subgroup 给出实际子群，Matrix (Fin n) (Fin n) ℂ 给出复方阵。对 Hermitian H，x*Hx 是实数，Lean 的 PosSemidef 给出对全部复向量的非负二次型。常数取严格正实数，矩阵项只受 Hermitian 与半正定条件约束。",
+    "nonvacuity": "每个 n 都有平凡子群对，每个允许的对子群都有 H=I_n。该矩阵仅在 σ=τ 时产生 1，唯一共同元素是恒等置换，故交叉和与对角积均为 1，检验了常数必须满足 0<c≤1。任意秩 r 的 diag(I_r,0) 合格。n≥2 时全 1 Gram 矩阵还给出秩一且对角为正的合格输入。",
+    "preparer": "site-publication-158ac4a455bf301c68377a2b724cb4b66f706327",
+    "reviewer": "site-review-0wDGjVQcHHLQ4vMypW2zJwrLGfeeM1xVvLe3KSCmkHw",
+    "source_sha256": "479e893495ecfde459a07308adbf4d0a637f747e1e6399cfeb6e0dfa56be5bb8",
+    "target_digest": "8de1455ad7980fee1be0dc630212f842ae1dbdfd3533f28ab79aa459a98f52fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph Malkoun"
+    ],
+    "locator": "MathOverflow 456248, revision 8, Additional questions, item 1, with the lower bound and cross-sum in the opening paragraph.",
+    "path": "README.md",
+    "prior_credit": "Joseph Malkoun posed the restricted question in MathOverflow 456248.",
+    "revision": "158ac4a455bf301c68377a2b724cb4b66f706327",
+    "sha256": "479e893495ecfde459a07308adbf4d0a637f747e1e6399cfeb6e0dfa56be5bb8"
+  },
+  "source_digest": "479e893495ecfde459a07308adbf4d0a637f747e1e6399cfeb6e0dfa56be5bb8",
+  "sources": {
+    "README.md": {
+      "sha256": "479e893495ecfde459a07308adbf4d0a637f747e1e6399cfeb6e0dfa56be5bb8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\n/-- The unnormalized cross-sum over two permutation subgroups. -/\nnoncomputable def MalkounSingleTrivialSubgroup.crossSum {n : ℕ}\n    (G K : Subgroup (Equiv.Perm (Fin n))) (H : Matrix (Fin n) (Fin n) ℂ) : ℂ := by\n  classical\n  exact ∑ σ : G, ∑ τ : K, ∏ i, H (σ.val i) (τ.val i)\n\n/-- MathOverflow 456248, revision 8, Additional questions item 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G K : Subgroup (Equiv.Perm (Fin n))),\n    (G = ⊥ ∨ K = ⊥) →\n      ∃ c : ℝ, 0 < c ∧ ∀ H : Matrix (Fin n) (Fin n) ℂ,\n        H.IsHermitian → H.PosSemidef →\n          c * (∏ i, (H i i).re) ≤ (MalkounSingleTrivialSubgroup.crossSum G K H).re\n",
+    "state": "preparing",
+    "target_digest": "8de1455ad7980fee1be0dc630212f842ae1dbdfd3533f28ab79aa459a98f52fe"
+  },
+  "target_id": "proposition"
+}
