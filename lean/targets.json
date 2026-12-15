@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-070531-2DDE-MalkounTrivialSubgroupUniformLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8de1455ad7980fee1be0dc630212f842ae1dbdfd3533f28ab79aa459a98f52fe",
+      "source": {
+        "revision": "158ac4a455bf301c68377a2b724cb4b66f706327",
+        "path": "README.md",
+        "sha256": "479e893495ecfde459a07308adbf4d0a637f747e1e6399cfeb6e0dfa56be5bb8",
+        "authors": [
+          "Joseph Malkoun"
+        ],
+        "locator": "MathOverflow 456248, revision 8, Additional questions, item 1, with the lower bound and cross-sum in the opening paragraph.",
+        "prior_credit": "Joseph Malkoun posed the restricted question in MathOverflow 456248."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $n$, let $G$ and $K$ be subgroups of the symmetric group $S_n$ on $\\{1,\\ldots,n\\}$. Assume that at least one of $G$ and $K$ is the trivial subgroup. For a complex Hermitian positive semidefinite $n\\times n$ matrix $H=(h_{ij})$, define\n\n$$f_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^n h_{\\sigma(i),\\tau(i)}.$$\n\nDoes there exist, for each such $n,G,K$, a real constant $c=c(n,G,K)>0$ such that every such $H$ satisfies\n\n$$\\operatorname{Re}(f_{G,K}(H))\\ge c\\prod_{i=1}^n h_{ii}.$$",
+          "title": "Malkoun’s subgroup permanent lower bound when either subgroup is trivial",
+          "value": "The statement fixes the restricted matrix and subgroup domain and requires a constant uniform over all matrices in that domain."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，设 $G,K$ 是 $\\{1,\\ldots,n\\}$ 上对称群 $S_n$ 的子群，并且其中至少一个为平凡子群。对任意 $n\\times n$ 复 Hermitian 半正定矩阵 $H=(h_{ij})$，定义\n\n$$f_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^n h_{\\sigma(i),\\tau(i)}.$$\n\n对每组这样的 $n,G,K$，是否存在只依赖于 $n,G,K$ 的正实常数 $c=c(n,G,K)$，使得所有这样的 $H$ 都满足下式？\n\n$$\\operatorname{Re}(f_{G,K}(H))\\ge c\\prod_{i=1}^n h_{ii}.$$",
+          "title": "任一子群平凡时 Malkoun 永久式的统一正下界",
+          "value": "题面固定对子群与矩阵的限制，并明确同一个正下界常数必须适用于该范围内的所有矩阵。"
+        }
+      }
+    }
+  }
 }
