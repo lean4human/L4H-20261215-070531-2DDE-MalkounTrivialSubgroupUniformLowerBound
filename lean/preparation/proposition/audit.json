@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "第 1 项的措辞覆盖两子群皆为恒等子群。此时交叉和为对角乘积。",
+      "clause": "source-item",
+      "conclusion": "第八版第 1 项原话是 “Are the inequalities true, known to be true/false or conjectured to be true if one of the two groups is trivial?” 冻结目标给出此问的数学断言，可通过证明或否证作答。",
+      "definitions": "“the inequalities” 指首段定义的 f_{G,K} 及 Re(f_{G,K}(H)) ≥ c(n,G,K)∏ᵢ hᵢᵢ。",
+      "dependencies": "冻结 revisions.json 的第 8 版正文与 question.json 正文一致。其首段、Additional questions 第 1 项和末尾移项说明共同固定本条的定位。",
+      "hypotheses": "追加条件是两群至少一个平凡。首段的复 Hermitian PSD 矩阵域随不等式一并引用。",
+      "nonvacuity": "另一群可取全对称群，交叉和即永久式。原文以 Marcus 不等式指出该实例。",
+      "quantifiers": "第 1 项的 “one of the two groups” 落在首段的每个固定 n,G,K 上。其后仍要求对该对子群的全部合格 H 使用同一个 c。",
+      "scope_and_credit": "Joseph Malkoun，MathOverflow 456248，第 8 版，2023 年 10 月 14 日，CC BY-SA 4.0。第 1 项为作者单列的提问。 https://mathoverflow.net/revisions/456248/8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 或 n=1 时整个置换群就是平凡群。n≥2 时析取两支还允许一侧平凡、另一侧非平凡。",
+      "clause": "subgroup-domain",
+      "conclusion": "每一对源端允许的子群都对应唯一 Lean 子群对，反向也成立，析取的两支都保留。",
+      "definitions": "令 b(i)=i+1。从 p ∈ Equiv.Perm (Fin n) 到 b∘p∘b⁻¹ 是群同构，对子群的搬运可逆且保恒等子群。⊥ 恰为仅含恒等置换的子群。",
+      "dependencies": "指标双射对置换的共轭及对子群的搬运。",
+      "hypotheses": "一侧为平凡子群即可，另一侧可为任意子群，包括平凡或全对称群。",
+      "nonvacuity": "例如 n=2 可取 (⊥,S₂)、(S₂,⊥) 与 (⊥,⊥)，都满足条件。",
+      "quantifiers": "∀ n ∀ G ∀ K 取同一置换群的两个子群，随后以包含式析取 G = ⊥ ∨ K = ⊥ 限定可接受的有序对子群。",
+      "scope_and_credit": "原文明确给出一侧平凡时另一侧可为任意子群，并讨论平凡子群换边。对称群直积的条件属于原文另述的特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恒等子群贡献一项。两群平凡时仅剩 ∏ᵢ hᵢᵢ。空指标的乘积为 1。",
+      "clause": "cross-sum",
+      "conclusion": "重标后 H(σ.val i)(τ.val i) 与原文 h_{σ(b(i)),τ(b(i))} 逐项相等，其中右侧置换已搬到一基指标。G 平凡时得到 Σ_{τ∈K}∏ᵢ h_{i,τ(i)}。K 平凡时得到 Σ_{σ∈G}∏ᵢ h_{σ(i),i}。对后式令 j=σ(i)，再以 σ⁻¹ 重排子群，得到同一群的前式。",
+      "definitions": "G、K 在求和中是有限成员类型，σ.val 与 τ.val 给出底层置换。从嵌套索引到 G×K 的自然双射保证每对出现一次。定义为复数的原始和，每一项的系数为 1。",
+      "dependencies": "有限子群类型上的和、Fin n 上的积及复数运算。固定 σ∈L 时 τ↦τ∘σ⁻¹ 双射 L 到 L，亦给出原文末段 f_{L,L}=|L|f_{1,L} 的移项关系。",
+      "hypotheses": "G、K 为有限置换群的子群足以定义 crossSum。Hermitian、PSD 与平凡子群条件用于目标断言。",
+      "nonvacuity": "当 G 平凡、K=S_n 时，每个置换贡献一个永久式项。全 1 矩阵给交叉和 |G||K|，可直接检验归一化约定。",
+      "quantifiers": "对每个固定 G,K,H，依次遍历 G 的每个 σ、K 的每个 τ，并在所有 n 个指标上相乘。",
+      "scope_and_credit": "交叉和采用 Malkoun 首段定义。两侧同为 L 的关系是由原式导出的恒等式，第 1 项以一侧平凡的析取表述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n>0 时零矩阵为秩零，I_n 为满秩。n≥2 时全 1 矩阵为有严格正对角的奇异矩阵。",
+      "clause": "matrix-domain-and-rank",
+      "conclusion": "矩阵重标保共轭转置，也可通过向量的逆重标保二次型，因此原文和 Lean 的合法矩阵在两方向上一一对应。",
+      "definitions": "Matrix (Fin n) (Fin n) ℂ 对应 n×n 复矩阵。H.IsHermitian 给 H*=H。该条件使所有 x*Hx 为实，H.PosSemidef 的非负二次型条件与通常的复 Hermitian 半正定相同。",
+      "dependencies": "Mathlib 的复矩阵、Hermitian 与 PSD 记号及 ComplexOrder。复数在实轴上的次序与实数次序一致。",
+      "hypotheses": "全部秩 0≤r≤n 都允许。Hermitian 已包含在 PSD 的通常数学要求中，显式写出可直接用于取实对角。",
+      "nonvacuity": "对每个 0≤r≤n，diag(I_r,0) 的二次型为前 r 个坐标的模方和，故给出了每个秩的合格输入。",
+      "quantifiers": "对固定 n,G,K 和已经选定的 c，∀ H 遍历该维数的复方阵，随后应用 Hermitian 和 PSD 两个前提。",
+      "scope_and_credit": "采用原文首段的矩阵域。先前一段中的秩二限定属于作者另述的特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时常数 1 成立。对任意允许的对子群，取 H=I_n 得 c≤1。",
+      "clause": "uniform-positive-constant",
+      "conclusion": "与原文 c(n,G,K) 的依赖一致。源端给定的 c 可原样用于 Lean，Lean 给定的 c 可原样用于源端。",
+      "definitions": "0 < c ∧ ∀ H … 把同一见证 c 用于该对的整个矩阵域。实数性由 c : ℝ 给出。",
+      "dependencies": "实数的严格不等式、存在与全称量词，并以恒等矩阵检验其范围。",
+      "hypotheses": "先验证 G = ⊥ ∨ K = ⊥，再选取 c。H 的两个矩阵前提只限制见证必须覆盖的对象。",
+      "nonvacuity": "H=I_n 时乘积为 1 当且仅当 σ=τ，允许的子群对只共有恒等置换，故总和=1、对角积=1，确实约束该常数。",
+      "quantifiers": "次序为 ∀ n,G,K，合格时 ∃ c∈ℝ，0<c 且 ∀ H，H 合格则不等式成立。c 可依赖已固定的 n,G,K。",
+      "scope_and_credit": "沿用原文首段的 c(n,G,K) 及第 1 项的子群限制。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对角积为 0 时比较仍有定义。若有某个对角元为 0，PSD 令相应行列为 0，每个置换乘积为 0，得到 0≤0。",
+      "clause": "real-inequality",
+      "conclusion": "Lean 写成 c * ∏ᵢ Re(hᵢᵢ) ≤ Re(crossSum G K H)，与首段不等式交换左右显示次序后相同。",
+      "definitions": "H*=H 蕴含 hᵢᵢ=conj(hᵢᵢ)，所以 hᵢᵢ 是 (hᵢᵢ).re 的复嵌入。实嵌入保持有限乘积，故源端的实对角乘积等于 Lean 的 ∏ i,(H i i).re。",
+      "dependencies": "复共轭、实部、实数嵌入与有限乘积。",
+      "hypotheses": "Hermitian 性使比较可在 ℝ 中进行。PSD 进一步以标准基向量的二次型给 hᵢᵢ≥0。",
+      "nonvacuity": "在 I_n 上右侧实部与对角积均为 1。在全 1 矩阵上，右侧实部为 |G||K|，对角积仍为 1。",
+      "quantifiers": "对每个合格 H 有同一个 c 的非严格下界。严格正性用于 c。",
+      "scope_and_credit": "源端取整个复交叉和的实部。第 2 项的正对角锥上的严格正性是作者独立列出的提问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使按从 n=1 起理解原文，也可直接向回填入零维边界。n=1 仅有平凡子群，取 c=1 覆盖任意非负实标量。",
+      "clause": "boundary-cases",
+      "conclusion": "n=0 时 c=1。任意 n 上两群均平凡时 c=1。零对角情形中每个 σ 都命中零行、每个 τ 都命中零列，因此两边为零且对任意 c>0 成立。",
+      "definitions": "空指标类型只有一个置换，两个子群都只有恒等元，空矩阵上的两个乘积均为 1。",
+      "dependencies": "空积单位元、有限维 PSD Gram 分解及置换满射。",
+      "hypotheses": "当 n>0 且 hᵢᵢ=0，写 H=V*V。此时 ‖v_i‖²=hᵢᵢ=0，故 v_i=0，得到第 i 行和第 i 列全为零。",
+      "nonvacuity": "n≥2 时全 1 矩阵有秩一、正对角，边界论证仅使有零对角的矩阵自动成立，奇异且正对角的矩阵仍在统一量词之下。",
+      "quantifiers": "包括 n=0 的外层全称量词，以及每个 n 上所有满足 Hermitian PSD 的 H。",
+      "scope_and_credit": "冻结 README 将 n=0 写成显式约定。原文后续的正对角讨论经零对角论证与首段的全部 PSD 矩阵域相容。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0、n=1、两群皆平凡都给 c=1。零对角矩阵给 0=0。因而有效否证须在合法对子群上用正对角矩阵使下界失败。",
+      "clause": "equivalence-and-negation",
+      "conclusion": "从原文推出 Lean 时，对任意 Lean 合格子群对用原文选定 c，再逐一搬运 H 取得 ≤。从 Lean 推回原文时，将原文子群搬入 Lean 选定 c，对该对每个原文 H 搬入并将 ≤ 搬回。依此，证明 P 回答成立，证明 ¬P 回答不成立。否证要求固定一个允许的子群对，对每个 c>0 给出 H 使 Re(f_{G,K}(H)) < c∏ᵢ hᵢᵢ。",
+      "definitions": "由 i↦i+1 及其逆同时搬运群和矩阵。用子群索引双射、重标乘积及实对角桥接保全比较的两个实数。",
+      "dependencies": "双射保全 P 与 ¬P 所涉及的输入与比较，经典量词否定给出上述反例形式。公开主问题的两个七阶循环子群均非平凡，其反例不满足这里的前提。",
+      "hypotheses": "每次搬运都保留至少一个群平凡、任意秩的 PSD 和 Hermitian 性。反例矩阵也必须满足这些条件。",
+      "nonvacuity": "若固定允许的对子群有正对角 H 且交叉和实部≤0，则这一矩阵可对全部 c>0 作见证。单个 c 的单次失败只排除该 c。",
+      "quantifiers": "P 的否定等价于 ∃ n,G,K，使 G = ⊥ 或 K = ⊥，且对每个 c>0，都有一份 Hermitian PSD 矩阵使原下界失败。",
+      "scope_and_credit": "该真假裁定覆盖第八版 Additional questions 第 1 项的数学断言。公开主问题及其 prior-solution 对应不带平凡子群假设的首段主问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4542caae63e02f8c4d0d67a2c4cb44f60c0d2472a259a895111550cd0c8faf7a",
+  "repository": "lean4human/L4H-20261215-070531-2DDE-MalkounTrivialSubgroupUniformLowerBound",
+  "reviewer_operation": "site-review-0wDGjVQcHHLQ4vMypW2zJwrLGfeeM1xVvLe3KSCmkHw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第八版第 1 项直接援引首段不等式，再加上至少一个子群平凡。取返双射逐项保全子群成员、矩阵元素、因子以及严格正实常数的量词顺序，故对这一数学断言给出原文到 Lean 和 Lean 到原文的蕴含。n=0 自带 c=1。原文改用正对角 Gram 向量讨论时，零对角矩阵自动给出 0=0。对于固定 n>0 及子群对，将非零 Gram 列向量 v_i 归一化为 u_i=v_i/‖v_i‖ 后，每项恰好抽出共同因子 ∏ᵢ ‖v_i‖²，因为 σ、τ 各遍历全部指标。若交叉和的实部在正对角锥上处处为正，则它在单位向量 n 元组的紧集上连续且处处为正，达到严格正的最小值，可作统一 c。反过来，在正对角处下界直接给严格正性。Lean 的正面证明回答第 1 项成立。Lean 的否证通过同一双射，给某个允许的 n,G,K，使每个 c>0 都有一个合格 H 满足 Re(f_{G,K}(H)) < c∏ᵢ hᵢᵢ，回答第 1 项不成立。这里的否证必须保留固定子群对和对全部正 c 的失败。",
+  "source_digest": "479e893495ecfde459a07308adbf4d0a637f747e1e6399cfeb6e0dfa56be5bb8",
+  "target_id": "proposition"
+}
